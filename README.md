@@ -94,7 +94,7 @@ Alice: 19^6 mod 23 = 2   Bob: 8^15 mod 23 = 2     ← 2는 통로를 지난 적�
 
 ## TLS 연결 하나를 열어 보면
 
-객체는 따로 노는 부품이 아니다. HTTPS 연결 하나에는 이 사전의 객체가 거의 다 들어 있다. 마인드맵의 '흐름' 보기는 이 조립 관계를 아래에서 위로 쌓아 보여 준다.
+객체는 따로 노는 부품이 아니다. HTTPS 연결 하나에는 이 사전의 객체가 거의 다 들어 있다. 마인드맵의 'flow 순서' 보기는 이 조립 관계를 아래에서 위로 쌓아 보여 준다.
 
 ```
 클라이언트 ── 임시 공개 키 ──▶ 서버                      ecdh       (타원곡선 키 교환)
@@ -176,7 +176,7 @@ AES-GCM의 암호화 부분은 CTR이다. 논스가 같으면 키 스트림이 �
 | 화면 | 하는 일 |
 | --- | --- |
 | [손계산](https://jimproking.github.io/crypto-object-dictionary/showcase.html) | 실습지 17개를 공정 그림 127장으로 잘라 객체마다 붙였다. 실습지는 브라우저에서 빈칸에 쓰면 바로 채점되고, 인쇄하면 A4 실습지가 된다. |
-| [마인드맵](https://jimproking.github.io/crypto-object-dictionary/mindmap.html) | 객체를 누르면 **먼저 알아야 할 것**과 **이걸 알면 열리는 것**이 선으로 이어진다. '흐름' 보기는 바이트에서 TLS까지 쌓아 올린다. |
+| [마인드맵](https://jimproking.github.io/crypto-object-dictionary/mindmap.html) | 객체를 누르면 **선수 지식**과 **다음 단계**가 선으로 이어진다. 'flow 순서' 보기는 바이트에서 TLS까지 쌓아 올린다. |
 | [실습설명서](https://jimproking.github.io/crypto-object-dictionary/lab.html) | 모듈 181개. `F`는 한 장씩 넘기는 촬영 모드, `/`는 함수 이름이나 개념 찾기(`nonce`, `compare_digest`, `OAEP`). |
 
 ![손계산](docs/img/spread.png)

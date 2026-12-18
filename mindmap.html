@@ -33,7 +33,8 @@ svg#map { width: 100%; height: 100%; display: block; user-select: none; }
 .bar button { border: 1.5px solid var(--ink); background: #fff; border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 700; }
 .bar button.on { background: var(--ink); color: var(--paper); }
 .bar .gap { width: 10px; }
-.hint { flex: 0 0 100%; order: 3; text-align: left; background: none !important; padding: 0 2px !important; font-size: 12.5px; color: var(--ink2); background: rgba(251,248,241,.9); padding: 3px 10px; border-radius: 8px; }
+.top .hint { margin-left: 16px; padding-left: 16px; border-left: 1.5px solid var(--line); font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+@media (max-width: 760px) { .top .hint { display: none; } }
 .legend { margin-left: auto; white-space: nowrap; font-size: 12.5px; background: rgba(255,253,248,.95); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; line-height: 1.9; }
 .legend i { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 7px; }
 
@@ -89,14 +90,13 @@ svg#map { width: 100%; height: 100%; display: block; user-select: none; }
     <div class="hud">
     <div class="bar">
       <button data-v="tree" class="on">나무 · 전체 구조</button>
-      <button data-v="flow">흐름 · 위에서 아래로 쌓인다</button>
+      <button data-v="flow">flow 순서</button>
       <span class="gap"></span>
       <button data-a="open" class="tv">전부 펼치기</button>
       <button data-a="close" class="tv">객체까지만</button>
       <button data-a="fit">화면에 맞추기</button>
     </div>
-    <div class="legend"><div><i style="border-color:#e08a00;border-top-style:dashed"></i>먼저 알아야 하는 것</div><div><i style="border-color:#2f6fd0;border-top-style:dashed"></i>이걸 알면 열리는 것</div></div>
-      <div class="hint">끌어서 이동 · 휠로 확대 · 객체를 누르면 모듈이 펼쳐진다</div>
+    <div class="legend"><div><i style="border-color:#e08a00;border-top-style:dashed"></i>선수 지식</div><div><i style="border-color:#2f6fd0;border-top-style:dashed"></i>다음 단계</div></div>
     </div>
     <svg id="map"><g id="vp"></g></svg>
   </div>
@@ -107,6 +107,7 @@ svg#map { width: 100%; height: 100%; display: block; user-select: none; }
 <script src="assets/load.js"></script>
 <script>
 document.getElementById("top").innerHTML = topbar("mindmap.html");
+document.querySelector(".top .brand").insertAdjacentHTML("afterend", "<span class='hint'>끌어서 이동 · 휠로 확대 · 객체를 누르면 모듈이 펼쳐진다</span>");
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
 const vp = $("#vp"), canvas = $("#canvas");
 let view = "tree", sel = null, T = { x: 40, y: 20, k: 1 };
@@ -286,8 +287,8 @@ function panel() {
     const o = sel.o, g = LAB.group(o.g), needs = o.needs.map(id => LAB.byId[id]).filter(Boolean), used = LAB.usedBy(o.id);
     P.innerHTML = "<div style='--gc:" + g.color + "'><div class='g'>" + g.name + "</div><h2><span>" + o.name + "</span></h2><div class='en'>" + esc(o.en) + "</div>" +
       "<p>" + fmt(o.one) + "</p>" +
-      (needs.length ? "<h5>먼저 알아야 하는 것</h5><div class='chips'>" + needs.map(chip).join("") + "</div>" : "") +
-      (used.length ? "<h5>이걸 알면 열리는 것</h5><div class='chips'>" + used.map(chip).join("") + "</div>" : "") +
+      (needs.length ? "<h5>선수 지식</h5><div class='chips'>" + needs.map(chip).join("") + "</div>" : "") +
+      (used.length ? "<h5>다음 단계</h5><div class='chips'>" + used.map(chip).join("") + "</div>" : "") +
       "<h5>이 객체를 이루는 개념 " + o.mods.length + "개</h5><ol>" + o.mods.map(m => "<li data-m='" + m.id + "'><span>" + fmt(m.t) + "</span></li>").join("") + "</ol>" +
       "<a class='go' href='lab.html#" + o.id + "'>실습설명서에서 열기 →</a></div>";
     return;
