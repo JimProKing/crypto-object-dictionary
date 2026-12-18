@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="《리얼월드 암호학》을 코드에서 만나는 객체 단위로 다시 나눴다. 설명 대신 손으로 계산되는 숫자와 실제로 돌아가는 파이썬 코드를 보여 준다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="암호학 객체 사전">
+<meta property="og:title" content="암호학 객체 사전">
+<meta property="og:description" content="《리얼월드 암호학》을 코드에서 만나는 객체 단위로 다시 나눴다. 설명 대신 손으로 계산되는 숫자와 실제로 돌아가는 파이썬 코드를 보여 준다.">
+<meta property="og:url" content="https://jimproking.github.io/crypto-object-dictionary/">
+<meta property="og:image" content="https://jimproking.github.io/crypto-object-dictionary/docs/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jimproking.github.io/crypto-object-dictionary/docs/img/og.jpg">
+<title>암호학 객체 사전</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body { background: var(--paper) linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 36px; min-height: 100vh; }
+.home { max-width: 1240px; margin: 0 auto; padding: 60px 28px 30px; }
+.home small { font: 700 13px var(--mono); letter-spacing: .12em; color: var(--pen); }
+.home h1 { margin: 10px 0 14px; font-size: clamp(42px, 6.4vw, 84px); line-height: 1.08; letter-spacing: -.05em; }
+.home h1 em { font-style: normal; background: linear-gradient(transparent 50%, var(--orange) 50%); padding: 0 .08em; }
+.lead { font-size: 20px; color: var(--ink2); max-width: 720px; margin: 0 0 14px; }
+.lead b { color: var(--ink); }
+.eg { display: inline-block; font: 600 17px var(--mono); background: #fff; border: 1.5px dashed var(--ink2); border-radius: 10px; padding: 8px 16px; margin-bottom: 44px; }
+.eg i { font-style: normal; color: var(--pen); font-weight: 800; }
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.pick a { position: relative; display: flex; flex-direction: column; text-decoration: none; background: var(--card); border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 7px 7px 0 var(--gc); transition: transform .15s, box-shadow .15s; }
+.pick a:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--gc); }
+.pick .art { height: 230px; border-bottom: 2px solid var(--ink); position: relative; overflow: hidden; background: #fff; }
+.pick .tx { padding: 20px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+.pick .no { font: 800 13px var(--mono); color: var(--gc); letter-spacing: .08em; }
+.pick h2 { margin: 2px 0 8px; font-size: 30px; letter-spacing: -.035em; }
+.pick p { margin: 0 0 16px; color: var(--ink2); font-size: 15.5px; flex: 1; }
+.pick .meta { font: 600 12.5px var(--mono); color: var(--ink); }
+.pick .go { position: absolute; right: 20px; bottom: 20px; font-size: 22px; font-weight: 800; }
+/* 1 */
+.a1 { background: var(--ink) !important; }
+.a1 img { position: absolute; width: 64%; border: 5px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.4); aspect-ratio: 16/8; object-fit: cover; object-position: left top; background: #fff; }
+.a1 img:nth-child(1) { left: 5%; top: 12%; transform: rotate(-5deg); }
+.a1 img:nth-child(2) { left: 38%; top: 34%; transform: rotate(4deg); }
+/* 2 */
+.a2 svg { width: 100%; height: 100%; }
+/* 3 */
+.a3 { padding: 18px 20px; background: var(--paper2) !important; }
+.a3 .m { background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; box-shadow: 4px 4px 0 var(--orange); }
+.a3 .m b { font-size: 17px; letter-spacing: -.02em; }
+.a3 .m pre { margin: 8px 0 0; font: 600 14px/1.7 var(--mono); }
+.a3 .m pre i { font-style: normal; color: var(--pen); }
+.a3 .c { display: grid; grid-template-columns: 1.1fr 1fr; margin-top: 12px; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; font-size: 12.5px; background: #fff; }
+.a3 .c span { white-space: nowrap; overflow: hidden; font-size: 11.5px; padding: 5px 9px; border-top: 1px solid var(--line); }
+.a3 .c span:nth-child(odd) { font-family: var(--mono); background: var(--code-bg); border-right: 1.5px solid var(--ink); }
+.a3 .c span:nth-child(-n+2) { border-top: 0; }
+.foot { margin-top: 54px; font-size: 14px; color: var(--ink2); display: flex; gap: 8px 22px; flex-wrap: wrap; }
+.foot b { color: var(--ink); }
+@media (max-width: 920px) { .pick { grid-template-columns: 1fr; } .home { padding-top: 36px; } }
+</style>
+</head>
+<body>
+<div class="home">
+  <small>REAL-WORLD CRYPTOGRAPHY · OBJECT BY OBJECT</small>
+  <h1>암호학 <em>객체 사전</em></h1>
+  <p class="lead">장(章)과 DAY 순서를 버리고 코드에서 만나는 <b>객체</b>로 다시 나눴다. 객체 하나를 <b>개념 하나짜리 모듈</b>로 쪼개고, 설명 대신 손으로 계산되는 숫자를 보여 준다.</p>
+  <div class="eg">5<sup>6</sup> mod 23 = 8 <i>→</i> 디피-헬먼 공개 값 · 8<sup>15</sup> mod 23 = 2 <i>→</i> 둘만 아는 비밀</div>
+
+  <div class="pick">
+    <a href="showcase.html" style="--gc:#ffcf87">
+      <div class="art a1"><img src="sheets/01/step_1-5.png" alt=""><img src="sheets/04/step_4-4.png" alt=""></div>
+      <div class="tx"><span class="no">01</span><h2>손계산</h2>
+        <p>SHA-256은 8비트로, RSA는 n = 33으로 줄여 종이 위에서 끝까지 계산하는 실습지. 직접 깨 보기용.</p>
+        <span class="meta" id="m1"></span><span class="go">→</span></div>
+    </a>
+    <a href="mindmap.html" style="--gc:#a9e8d6">
+      <div class="art a2">
+        <svg viewBox="0 0 380 230" fill="none" stroke-width="2.2">
+          <g stroke="#d8452f"><path d="M92 115C130 115 120 50 160 50"/><path d="M240 50C256 50 252 28 268 28"/><path d="M240 50C256 50 252 60 268 60"/></g>
+          <g stroke="#3b7dd8"><path d="M92 115C130 115 120 115 160 115"/><path d="M234 115C252 115 250 100 268 100"/><path d="M234 115C252 115 250 132 268 132"/></g>
+          <g stroke="#8a5fd0"><path d="M92 115C130 115 120 182 160 182"/><path d="M220 182C246 182 245 170 268 170"/><path d="M220 182C246 182 245 202 268 202"/></g>
+          <rect x="18" y="95" width="74" height="40" rx="20" fill="#1c2333"/>
+          <rect x="160" y="35" width="80" height="30" rx="15" fill="#d8452f"/><rect x="160" y="100" width="74" height="30" rx="15" fill="#3b7dd8"/><rect x="160" y="167" width="60" height="30" rx="15" fill="#8a5fd0"/>
+          <g fill="#fff" stroke="#1c2333" stroke-width="1.5"><rect x="268" y="16" width="70" height="24" rx="12"/><rect x="268" y="48" width="90" height="24" rx="12"/><rect x="268" y="88" width="70" height="24" rx="12"/><rect x="268" y="120" width="70" height="24" rx="12"/><rect x="268" y="158" width="76" height="24" rx="12"/><rect x="268" y="190" width="48" height="24" rx="12"/></g>
+          <g font-family="sans-serif" font-weight="700" font-size="13" stroke="none">
+            <text x="55" y="120" text-anchor="middle" fill="#fff" font-size="15">암호학</text>
+            <text x="200" y="55" text-anchor="middle" fill="#fff">해시와 인증</text><text x="197" y="120" text-anchor="middle" fill="#fff">대칭 암호</text><text x="190" y="187" text-anchor="middle" fill="#fff">공개 키</text>
+            <g fill="#1c2333" font-size="11.5"><text x="280" y="32">해시 함수</text><text x="280" y="64">MAC · HMAC</text><text x="280" y="104">블록 암호</text><text x="280" y="136">운영 모드</text><text x="280" y="174">디피-헬먼</text><text x="280" y="206">RSA</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="tx"><span class="no">02</span><h2>마인드맵</h2>
+        <p>바이트와 나머지 계산에서 TLS와 블록체인까지 어떻게 이어지는지 한 장으로. 무엇을 먼저 알아야 하는지 선으로 보인다. 이해용.</p>
+        <span class="meta" id="m2"></span><span class="go">→</span></div>
+    </a>
+    <a href="lab.html" style="--gc:#bcd6f5">
+      <div class="art a3">
+        <div class="m"><b>한 글자만 바뀌어도 지문은 전부 바뀐다</b><pre>CAT  <i>→</i>  15b89a56…<br>CAU  <i>→</i>  e956df83…</pre></div>
+        <div class="c"><span>h = hashlib.sha256(b"CAT")</span><span>바이트를 넣는다</span><span>h.hexdigest()</span><span>64글자 16진수 지문</span></div>
+      </div>
+      <div class="tx"><span class="no">03</span><h2>실습설명서</h2>
+        <p>개념 한 줄 + 손계산 숫자 + 실제로 돌아가는 코드 + 줄별 해설. 한 장씩 넘기는 촬영 모드. 공부용.</p>
+        <span class="meta" id="m3"></span><span class="go">→</span></div>
+    </a>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<div id="who"></div>
+<script src="assets/core.js"></script>
+<script src="assets/load.js"></script>
+<script>
+document.getElementById("who").innerHTML = siteFooter();
+document.getElementById("m1").textContent = "실습 " + Object.keys(PAPERS).length + "개 · 공정 " + LAB.noteCount() + "개";
+document.getElementById("m2").textContent = "그룹 " + LAB.groups.filter(g => LAB.inGroup(g.id).length).length + " · 객체 " + LAB.objs.length;
+document.getElementById("m3").textContent = "객체 " + LAB.objs.length + " · 모듈 " + LAB.modCount();
+document.getElementById("foot").innerHTML = "<b>객체</b>" + LAB.groups.map(g => { const os = LAB.inGroup(g.id); return os.length ? "<span><b style='color:" + g.color + "'>" + g.name + "</b> " + os.map(o => "<a href='lab.html#" + o.id + "' style='text-decoration:none'>" + o.name + "</a>").join(" · ") + "</span>" : ""; }).join("");
+</script>
+</body>
+</html>
