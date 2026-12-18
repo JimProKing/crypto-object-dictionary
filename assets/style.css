@@ -16,6 +16,8 @@ code { font-family: var(--mono); font-size: .92em; background: #efe9d9; padding:
 mark { background: linear-gradient(transparent 38%, var(--yellow) 38%); color: inherit; padding: 0 .1em; }
 .pen { color: var(--pen); font-weight: 700; }
 button { font: inherit; color: inherit; cursor: pointer; }
+/* 한글은 단어(어절) 단위로 줄을 바꾼다. 너무 긴 낱말만 어쩔 수 없을 때 자른다 */
+body { word-break: keep-all; overflow-wrap: break-word; }
 
 /* ---- 위 메뉴 ---- */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px; height: 54px; padding: 0 20px;
@@ -26,6 +28,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top a:not(.brand) { text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--ink2); }
 .top a:not(.brand):hover { background: var(--paper2); }
 .top a.on { background: var(--ink); color: var(--paper); }
+.top a { white-space: nowrap; flex: none; }
+@media (max-width: 560px) {
+  .top { padding: 0 10px; gap: 0; }
+  .top .brand { font-size: 14.5px; }
+  .top a:not(.brand) { padding: 5px 8px; font-size: 13px; }
+}
+@media (max-width: 380px) { .top .brand { display: none; } }
 
 /* ---- 숫자 격자 ---- */
 .mrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -47,12 +56,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mod .key { margin: 0 0 16px; font-size: 18.5px; line-height: 1.6; color: var(--ink); }
 .mod .ex { background: #fff; border: 1.5px dashed var(--ink2); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto;
   font: 500 16.5px/1.65 var(--mono); }
-.ex .exl { display: flex; gap: 18px; white-space: pre; }
+/* 예시 한 줄 = 등폭 본문 + 흐린 주석. 주석 자리가 모자라면 주석만 다음 줄로 내려간다(글자 단위로 꺾이지 않게) */
+.ex .exl { display: flex; flex-wrap: wrap; column-gap: 18px; white-space: pre; }
 .ex .exl > span:first-child { flex: none; }
 .ex .exa { color: var(--pen); font-weight: 800; }
-.ex .exn { color: var(--mute); font: 500 14px/1.9 var(--sans); white-space: normal; }
+.ex .exn { flex: 1 0 11em; color: var(--mute); font: 500 14px/1.9 var(--sans); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .mod .fig { margin: 0 0 16px; padding: 14px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; overflow-x: auto; }
-.mod .fig svg { max-width: 100%; height: auto; display: block; }
+.mod .fig svg { max-width: min(100%, 640px); height: auto; display: block; margin: 0 auto; }   /* width 없는 SVG 가 화면 폭만큼 커지지 않게 */
 .mod .fig table:not(.mx table) { border-collapse: collapse; font-size: 15px; }
 .mod .fig th, .mod .fig td:not(.mx td) { border: 1px solid var(--line); padding: 6px 12px; text-align: left; }
 .mod .fig th { background: var(--paper2); }
@@ -62,8 +72,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cg-c:nth-child(2), .cg-n:nth-child(3) { border-top: 0; padding-top: 11px; }
 .cg-c { background: var(--code-bg); overflow-x: auto; border-right: 1.5px solid var(--ink); }
 .cg-c pre { margin: 0; font: 500 15px/1.6 var(--mono); white-space: pre; tab-size: 4; }
-.cg-n { font-size: 15px; line-height: 1.6; color: var(--ink2); display: flex; align-items: flex-start; }
-.cg-n code { background: #e9f6f0; }
+.cg-n { font-size: 15px; line-height: 1.6; color: var(--ink2); word-break: keep-all; overflow-wrap: anywhere; }
+.cg-n code { background: #e9f6f0; overflow-wrap: anywhere; }
 .cg .copy { position: absolute; right: calc(40.8% + 8px); top: 6px; border: 1px solid var(--line); background: #fff; border-radius: 6px; font-size: 11.5px; padding: 1px 8px; opacity: 0; transition: opacity .15s; }
 .cg:hover .copy { opacity: 1; }
 pre i { font-style: normal; }
@@ -71,11 +81,16 @@ pre .c { color: #8a8f9c; } pre .s { color: #2c8a5c; } pre .n { color: #c2571a; }
 .mod .trap { margin: 16px 0 0; font-size: 15.5px; color: var(--ink); padding-left: 2px; }
 .mod .trap b { color: var(--pen); margin-right: 9px; font-size: 13px; border: 1.5px solid var(--pen); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
 
-@media (max-width: 760px) {
+/* 코드 칸이 좁아지는 폭에서는 코드 줄 아래에 해설을 쌓는다 */
+@media (max-width: 1180px) {
   .cg { grid-template-columns: 1fr; }
   .cg-c { border-right: 0; }
   .cg-n { border-top: 0; padding-top: 0; padding-bottom: 10px; background: var(--code-bg); }
+  .cg-n:not(:empty)::before { content: "↳ "; color: var(--mute); }
   .cg-n:empty { display: none; }
+  .cg .copy { right: 8px; }
+}
+@media (max-width: 760px) {
   .mod { padding: 20px 16px; box-shadow: 3px 3px 0 var(--gc); }
   .mod h3 { font-size: 22px; }
   .mod .ex { font-size: 13.5px; }

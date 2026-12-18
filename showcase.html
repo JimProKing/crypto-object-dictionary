@@ -25,7 +25,7 @@ body { background: #efe9dc; }
 .hero h1 em { font-style: normal; color: var(--ink); background: linear-gradient(transparent 14%, var(--orange) 14%, var(--orange) 96%, transparent 96%); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .hero p { font-size: 19px; color: #d5d9e4; max-width: 520px; margin: 0 0 30px; }
 .stats { display: flex; gap: 34px; flex-wrap: wrap; }
-.stats div { font-size: 13.5px; color: #aeb5c6; }
+.stats div { font-size: 13.5px; color: #aeb5c6; white-space: nowrap; }
 .stats b { display: block; font: 800 40px/1 var(--sans); color: var(--paper); letter-spacing: -.03em; margin-bottom: 4px; }
 .stats b u { text-decoration: none; color: var(--mint); }
 .pile { position: absolute; right: -40px; top: 0; bottom: 0; width: 56%; z-index: 1; }
@@ -59,6 +59,7 @@ section.grp { padding: 56px 6vw 10px; max-width: 1380px; margin: 0 auto; }
 .grp > h2 { margin: 0 0 4px; font-size: 40px; letter-spacing: -.04em; display: inline-block; background: linear-gradient(transparent 52%, color-mix(in srgb, var(--gc) 45%, #fff) 52%); padding: 0 8px 0 2px; }
 .grp > .gone { margin: 6px 0 34px; color: var(--ink2); font-size: 17px; }
 
+.sp > * { min-width: 0; }
 .sp { scroll-margin-top: 130px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 38px; align-items: start; margin-bottom: 64px; }
 .sp.r .ph { order: 2; }
 .ph { position: relative; }
@@ -78,7 +79,7 @@ section.grp { padding: 56px 6vw 10px; max-width: 1380px; margin: 0 auto; }
 .sum .en { font: 500 13px/34px var(--mono); color: var(--mute); margin-left: 10px; }
 .sum .one { margin: 0; font-size: 16.5px; line-height: 34px; font-weight: 600; }
 .sum ul { list-style: none; margin: 0; padding: 0; }
-.sum li { line-height: 34px; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sum li { line-height: 34px; font-size: 15.5px; }
 .sum li a { text-decoration: none; }
 .sum li a::before { content: "·"; margin-right: 9px; font-weight: 900; color: var(--gc); }
 .sum li a b { font-weight: 500; background: linear-gradient(transparent 64%, var(--mint) 64%); }

@@ -230,7 +230,7 @@ HMAC-TH8(S, P5)                 →  80
       trap: "HMAC 이 해시를 두 번 돌리는 건 낭비가 아니라 이 공격을 막는 장치다.",
     },
     {
-      id: "constant-time", t: "태그 비교는 == 가 아니라 compare_digest 로 한다",
+      id: "constant-time", t: "태그 비교는 `==` 가 아니라 `compare_digest` 로 한다",
       key: "앞에서부터 비교하다 ==틀리면 바로 멈추는== 코드는 걸린 시간으로 몇 바이트가 맞았는지 흘린다. `compare_digest` 는 늘 끝까지 본다.",
       ex: `
 진짜 태그    80 3A 9C …

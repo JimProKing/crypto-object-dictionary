@@ -31,7 +31,7 @@ aside .hits a { display: block; text-decoration: none; padding: 6px 10px; border
 aside .hits a:hover { background: var(--paper2); }
 aside .hits small { display: block; color: var(--mute); font-size: 12px; }
 
-main { max-width: 1120px; padding: 30px 40px 80px; margin: 0 auto; width: 100%; }
+main { min-width: 0; max-width: 1120px; padding: 30px 40px 80px; margin: 0 auto; width: 100%; }
 .ohead { margin-bottom: 26px; }
 .ohead .g { font-size: 13px; font-weight: 700; color: var(--gc); letter-spacing: .03em; }
 .ohead h1 { margin: 2px 0 2px; font-size: 44px; letter-spacing: -.04em; line-height: 1.15; display: inline; background: linear-gradient(transparent 55%, var(--orange) 55%); padding: 0 6px 0 2px; }
@@ -71,6 +71,7 @@ body.focus .mod .key { font-size: 22px; }
 body.focus .mod .ex { font-size: 19px; }
 body.focus .cg-c pre { font-size: 17px; }
 body.focus .cg { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+@media (max-width: 1180px) { body.focus .cg { grid-template-columns: 1fr; } }
 body.focus .cg-n { font-size: 17px; }
 body.focus .mx td { min-width: 46px; height: 46px; font-size: 19px; }
 .fbar { display: none; }
@@ -171,6 +172,10 @@ function fit() {
   document.querySelectorAll(".mod").forEach(el => {
     el.style.zoom = "";
     if (f && !el.classList.contains("cur")) return;
+    el.querySelectorAll(".ex").forEach(ex => {   // 예시 줄도 칸보다 넓으면 글자를 줄인다
+      ex.style.fontSize = "";
+      if (ex.scrollWidth > ex.clientWidth + 1) { const base = parseFloat(getComputedStyle(ex).fontSize); ex.style.fontSize = Math.max(11, Math.floor(base * (ex.clientWidth - 36) / (ex.scrollWidth - 36) * 10) / 10) + "px"; }
+    });
     el.querySelectorAll(".cg").forEach(cg => {
       const pres = cg.querySelectorAll(".cg-c pre");
       pres.forEach(p => p.style.fontSize = "");
@@ -178,7 +183,15 @@ function fit() {
       cg.querySelectorAll(".cg-c").forEach(c => { const need = c.scrollWidth, have = c.clientWidth; if (need > have + 1) r = Math.min(r, (have - 28) / (need - 28)); });
       if (r < 1) { const base = parseFloat(getComputedStyle(pres[0]).fontSize); pres.forEach(p => p.style.fontSize = Math.max(11.5, Math.floor(base * r * 10) / 10) + "px"); }
     });
-    if (f) { const avail = innerHeight - 54 - 34, h = el.getBoundingClientRect().height; if (h > avail) el.style.zoom = Math.max(.7, avail / h); }
+    if (f) {   // 줄이면 글이 다시 흘러 높이가 바뀐다. 들어갈 때까지 몇 번 고쳐 잰다
+      const avail = innerHeight - 54 - 34;
+      for (let k = 0, z = 1; k < 6; k++) {
+        const h = el.getBoundingClientRect().height;
+        if (h <= avail) break;
+        z = Math.max(.45, z * avail / h * .98); el.style.zoom = z;
+        if (z === .45) break;
+      }
+    }
   });
 }
 addEventListener("resize", fit);

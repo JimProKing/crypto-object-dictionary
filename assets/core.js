@@ -38,11 +38,13 @@ const NOTE_DIR = "sheets/";
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
 /* 짧은 글 표기: `코드`  **굵게**  ==형광펜==  !!빨간펜!! */
-function fmt(s) {   // `코드` 안은 다른 표기를 적용하지 않는다 (x == y, a != b 가 깨지지 않게)
-  return String(s || "").split(/(`[^`]+`)/).map((p, i) => i % 2 ? "<code>" + esc(p.slice(1, -1)) + "</code>" :
-    esc(p).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
-      .replace(/==([^=]+)==/g, "<mark>$1</mark>")
-      .replace(/!!([^!]+)!!/g, "<span class='pen'>$1</span>")).join("");
+function fmt(s) {   // `코드` 안은 다른 표기를 적용하지 않는다 (x == y, a ** b 가 깨지지 않게). 형광펜 안에 코드가 있어도 된다
+  const codes = [];
+  return esc(String(s || "").replace(/`([^`]+)`/g, (_, c) => "\u0000" + (codes.push(c) - 1) + "\u0000"))
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/==((?:(?!==)[^\n])+)==/g, "<mark>$1</mark>")
+    .replace(/!!((?:(?!!!)[^\n])+)!!/g, "<span class='pen'>$1</span>")
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + esc(codes[i]) + "</code>");
 }
 
 /* 예시 칸: 줄 단위 등폭. '→' '=' 뒤의 결과를 굵게, '#' 뒤는 흐리게 */

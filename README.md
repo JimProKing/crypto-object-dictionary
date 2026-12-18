@@ -168,6 +168,8 @@ data/            객체 데이터 9개 파일. 형식과 글 규칙은 data/FORM
 sheets/          손계산 실습지 공정 그림 (실습 모듈 번호별)
 tools/check.js   데이터 형식 검사       node tools/check.js
 tools/verify.js  코드 실행 검사         node tools/verify.js   (pip install cryptography)
+tools/layout_audit.py  화면 깨짐 검사     python tools/layout_audit.py   (pip install playwright)
+                 모든 모듈을 16가지 화면 폭에서 그려 글자 꺾임 · 넘침 · 겹침 · 표기 노출을 찾는다
 tools/make_sheets.py  실습지 그림과 sheets.js 를 원본 폴더에서 다시 만든다
 ```
 

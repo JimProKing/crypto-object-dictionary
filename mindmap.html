@@ -19,18 +19,22 @@
 <style>
 html, body { height: 100%; overflow: hidden; }
 body { --dock-x: calc((100vw - 420px) / 2); }
+@media (min-width: 1400px) { body { --dock-x: calc((100vw - 480px) / 2); } }
 @media (max-width: 900px) { body { --dock-x: 50%; } .dock { bottom: calc(42vh - 46px + 14px); } }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) 420px; height: calc(100vh - 54px); }
 .canvas { position: relative; overflow: hidden; background:
   linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 32px, var(--paper); cursor: grab; }
 .canvas.drag { cursor: grabbing; }
 svg#map { width: 100%; height: 100%; display: block; user-select: none; }
-.bar { position: absolute; left: 16px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 5; }
+.hud { position: absolute; left: 16px; right: 14px; top: 14px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; justify-content: space-between; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.bar button { white-space: nowrap; }
 .bar button { border: 1.5px solid var(--ink); background: #fff; border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 700; }
 .bar button.on { background: var(--ink); color: var(--paper); }
 .bar .gap { width: 10px; }
-.hint { position: absolute; left: 16px; bottom: 12px; max-width: calc(50% - 130px); font-size: 12.5px; color: var(--ink2); background: rgba(251,248,241,.9); padding: 3px 10px; border-radius: 8px; }
-.legend { position: absolute; right: 14px; top: 14px; font-size: 12.5px; background: rgba(255,253,248,.95); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; line-height: 1.9; }
+.hint { flex: 0 0 100%; order: 3; text-align: left; background: none !important; padding: 0 2px !important; font-size: 12.5px; color: var(--ink2); background: rgba(251,248,241,.9); padding: 3px 10px; border-radius: 8px; }
+.legend { margin-left: auto; white-space: nowrap; font-size: 12.5px; background: rgba(255,253,248,.95); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; line-height: 1.9; }
 .legend i { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 7px; }
 
 .nd { cursor: pointer; }
@@ -74,6 +78,7 @@ svg#map { width: 100%; height: 100%; display: block; user-select: none; }
 .panel .trap { font-size: 14px; }
 .panel .trap b { color: var(--pen); margin-right: 7px; font-size: 12px; border: 1.5px solid var(--pen); border-radius: 5px; padding: 0 5px; }
 .panel .back { font-size: 13px; color: var(--blue); cursor: pointer; text-decoration: underline; }
+@media (min-width: 1400px) { .stage { grid-template-columns: minmax(0, 1fr) 480px; } }
 @media (max-width: 900px) { .stage { grid-template-columns: 1fr; grid-template-rows: 58vh 1fr; } .panel { border-left: 0; border-top: 1.5px solid var(--ink); } .legend { display: none; } }
 </style>
 </head>
@@ -81,6 +86,7 @@ svg#map { width: 100%; height: 100%; display: block; user-select: none; }
 <div id="top"></div>
 <div class="stage">
   <div class="canvas" id="canvas">
+    <div class="hud">
     <div class="bar">
       <button data-v="tree" class="on">나무 · 전체 구조</button>
       <button data-v="flow">흐름 · 위에서 아래로 쌓인다</button>
@@ -90,8 +96,9 @@ svg#map { width: 100%; height: 100%; display: block; user-select: none; }
       <button data-a="fit">화면에 맞추기</button>
     </div>
     <div class="legend"><div><i style="border-color:#e08a00;border-top-style:dashed"></i>먼저 알아야 하는 것</div><div><i style="border-color:#2f6fd0;border-top-style:dashed"></i>이걸 알면 열리는 것</div></div>
+      <div class="hint">끌어서 이동 · 휠로 확대 · 객체를 누르면 모듈이 펼쳐진다</div>
+    </div>
     <svg id="map"><g id="vp"></g></svg>
-    <div class="hint">끌어서 이동 · 휠로 확대 · 객체를 누르면 모듈이 펼쳐진다</div>
   </div>
   <div class="panel" id="panel"></div>
 </div>
@@ -346,6 +353,16 @@ document.querySelector(".bar").addEventListener("click", e => {
 });
 const h = decodeURIComponent(location.hash.slice(1));
 if (LAB.byId[h]) { sel = { o: LAB.byId[h] }; open.add(h); }
+/* 오른쪽 칸의 예시는 등폭이라 칸보다 넓을 수 있다. 칸에 맞을 때까지 글자를 줄인다(너무 작아지면 그때만 가로로 민다) */
+const panelDraw = panel;
+panel = function () {
+  panelDraw();
+  document.querySelectorAll("#panel .ex").forEach(ex => {
+    ex.style.fontSize = "";
+    const base = parseFloat(getComputedStyle(ex).fontSize);
+    if (ex.scrollWidth > ex.clientWidth + 1) ex.style.fontSize = Math.max(9.5, Math.floor(base * (ex.clientWidth - 24) / (ex.scrollWidth - 24) * 10) / 10) + "px";
+  });
+};
 draw(); fit(); panel();
 addEventListener("resize", fit);
 </script>
