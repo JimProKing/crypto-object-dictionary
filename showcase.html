@@ -159,7 +159,7 @@ for (const g of LAB.groups) {
 }
 $("#gnav").innerHTML = nav;
 $("#papers").innerHTML = "<h2>손계산 실습 " + Object.keys(PAPERS).length + "개</h2><p>실습지는 브라우저에서 빈칸에 쓰면 바로 채점되고, 인쇄하면 A4 빈칸 실습지가 된다. 노트북은 손으로 푼 값을 코드로 검산한다.</p><div class='pg'>" +
-  Object.entries(PAPERS).map(([no, p]) => "<div class='pc'><b><i>" + no + "</i>" + esc(p.title) + "</b><p>" + esc(p.one) + "</p><div>" +
+  Object.entries(PAPERS).sort((a, b) => a[0].localeCompare(b[0])).map(([no, p]) => "<div class='pc'><b><i>" + no + "</i>" + esc(p.title) + "</b><p>" + esc(p.one) + "</p><div>" +
     "<a class='p' href='" + p.sheet + "' target='_blank' rel='noopener'>실습지</a><a href='" + p.nb + "' target='_blank' rel='noopener'>노트북</a><a href='" + p.repo + "' target='_blank' rel='noopener'>레포</a>" +
     p.objs.filter(id => LAB.byId[id]).map(id => "<a class='o' href='#" + id + "'>" + LAB.byId[id].name + "</a>").join("") + "</div></div>").join("") + "</div>";
 $("#body").innerHTML = html;

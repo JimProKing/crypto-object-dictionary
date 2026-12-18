@@ -30,7 +30,7 @@ const LAB = {
   notesOf(id) { return (typeof SHEETS === "undefined" ? [] : SHEETS[id] || []).map(([img, cap, kind, paper]) => ({ img: NOTE_DIR + img, cap, kind, paper })); },
   noteCount() { return typeof SHEETS === "undefined" ? 0 : Object.values(SHEETS).reduce((n, a) => n + a.filter(x => !/커닝/.test(x[1])).length, 0); },
   /* 이 객체를 손으로 해 보는 실습 모듈들. [{no, title, one, sheet, nb, repo}] */
-  papersOf(id) { return typeof PAPERS === "undefined" ? [] : Object.entries(PAPERS).filter(([, p]) => p.objs.includes(id)).map(([no, p]) => Object.assign({ no }, p)); },
+  papersOf(id) { return typeof PAPERS === "undefined" ? [] : Object.entries(PAPERS).sort((a, b) => a[0].localeCompare(b[0])).filter(([, p]) => p.objs.includes(id)).map(([no, p]) => Object.assign({ no }, p)); },
 };
 const NOTE_DIR = "sheets/";
 
